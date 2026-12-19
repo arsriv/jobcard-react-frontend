@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL || '/api';
+const API_URL = import.meta.env?.VITE_API_URL || '/api';
 
 const api = axios.create({
   baseURL: API_URL,
@@ -9,8 +9,12 @@ const api = axios.create({
   }
 });
 
+const isPublicAuth = (url) =>
+  /^\/auth\/((admin\/|officer\/)?login|signup|refresh-token|forgot-password|verify-otp|reset-password)(\?|$)/.test(url);
+
 api.interceptors.request.use(
   (config) => {
+    if (isPublicAuth(config.url)) return config;
     const token = localStorage.getItem('accessToken');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
@@ -25,7 +29,7 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (error.response?.status === 401 && originalRequest && !isPublicAuth(originalRequest.url) && !originalRequest._retry) {
       originalRequest._retry = true;
 
       const refreshToken = localStorage.getItem('refreshToken');
