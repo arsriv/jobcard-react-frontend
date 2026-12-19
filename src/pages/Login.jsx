@@ -17,7 +17,7 @@ function Login() {
     setLoading(true);
 
     try {
-      const result = await login(email, password, loginType);
+      const result = await login(email.trim(), password, loginType);
       if (result.success) {
         navigate('/');
       }
@@ -37,7 +37,7 @@ function Login() {
 
         <div className="form-group">
           <label>Login Type</label>
-          <select value={loginType} onChange={(e) => setLoginType(e.target.value)}>
+          <select value={loginType} onChange={(e) => { setLoginType(e.target.value); setError(''); }}>
             <option value="user">User</option>
             <option value="officer">Officer</option>
             <option value="admin">Admin</option>

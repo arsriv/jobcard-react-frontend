@@ -10,10 +10,11 @@ function Signup() {
     group: '',
     password: ''
   });
-  const [signupType, setSignupType] = useState('user');
+  const { signup, isAdmin } = useAuth();
+  const [signupType, setSignupType] = useState(isAdmin ? 'officer' : 'user');
+  const [key, setKey] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { signup } = useAuth();
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -26,9 +27,9 @@ function Signup() {
     setLoading(true);
 
     try {
-      const result = await signup(formData, signupType);
+      const result = await signup({ ...formData, email: formData.email.trim() }, signupType, key);
       if (result.success) {
-        navigate('/');
+        navigate(isAdmin ? '/admin' : '/');
       }
     } catch (err) {
       setError(err.response?.data?.message || 'Signup failed');
@@ -46,12 +47,21 @@ function Signup() {
 
         <div className="form-group">
           <label>Signup Type</label>
-          <select value={signupType} onChange={(e) => setSignupType(e.target.value)}>
-            <option value="user">User</option>
+          <select value={signupType} onChange={(e) => { setSignupType(e.target.value); setKey(''); setError(''); }}>
+            {!isAdmin && <option value="user">User</option>}
             <option value="admin">Admin</option>
             <option value="officer">Officer</option>
           </select>
         </div>
+
+        {!isAdmin && signupType !== 'user' && (
+          <div className="form-group">
+            <label htmlFor="signup-key">{signupType === 'admin' ? 'Admin' : 'Officer'} signup key</label>
+            <input id="signup-key" type="password" autoComplete="off" required
+              value={key} onChange={e => setKey(e.target.value)} />
+            <small>Ask your administrator for a signup key or an account.</small>
+          </div>
+        )}
 
         <div className="form-group">
           <label>Name</label>

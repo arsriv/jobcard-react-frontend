@@ -30,6 +30,7 @@ function ProtectedRoute({ children, allowedRoles }) {
 }
 
 function App() {
+  const { isAdmin, isOfficer } = useAuth();
   return (
     <>
       <Routes>
@@ -40,7 +41,8 @@ function App() {
 
         <Route path="/" element={
           <ProtectedRoute>
-            <UserDashboard />
+            {isAdmin ? <Navigate to="/admin" replace /> :
+              isOfficer ? <Navigate to="/officer" replace /> : <UserDashboard />}
           </ProtectedRoute>
         } />
 

@@ -25,6 +25,7 @@ function Navbar() {
         {isOfficer && (
           <Link to="/officer" style={{ color: 'white', textDecoration: 'none' }}>My Assigned Jobs</Link>
         )}
+        {isAdmin && <Link to="/signup">Create account</Link>}
         {isAdmin && (
           <Link to="/admin" style={{ color: 'white', textDecoration: 'none' }}>Admin Dashboard</Link>
         )}

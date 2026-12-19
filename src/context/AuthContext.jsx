@@ -40,18 +40,19 @@ export function AuthProvider({ children }) {
     return data;
   };
 
-  const signup = async (signupData, signupType = 'user') => {
+  const signup = async (signupData, signupType = 'user', key) => {
     let response;
+    const creatingAccount = user?.role === 'ADMIN' && signupType !== 'user';
     if (signupType === 'admin') {
-      response = await authAPI.adminSignup(signupData);
+      response = await authAPI.adminSignup(signupData, key);
     } else if (signupType === 'officer') {
-      response = await authAPI.officerSignup(signupData);
+      response = await authAPI.officerSignup(signupData, key);
     } else {
       response = await authAPI.signup(signupData);
     }
 
     const { data } = response;
-    if (data.success) {
+    if (data.success && !creatingAccount) {
       localStorage.setItem('accessToken', data.data.accessToken);
       localStorage.setItem('refreshToken', data.data.refreshToken);
       localStorage.setItem('user', JSON.stringify(data.data));

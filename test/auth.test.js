@@ -27,3 +27,17 @@ test('public credential failures never refresh, protected requests still refresh
   assert.equal(refresh.mock.callCount(), 1);
   assert.deepEqual(headers, [undefined, undefined, 'Bearer old', 'Bearer new']);
 });
+
+test('signup keys and officer fields match the API', async t => {
+  globalThis.localStorage = { getItem: () => null };
+  const adapter = api.defaults.adapter;
+  t.after(() => { api.defaults.adapter = adapter; delete globalThis.localStorage; });
+  api.defaults.adapter = async config => ({ config, status: 200 });
+  const data = { empId: '42', email: 'a@example.org', name: 'Test' };
+  const officer = await authAPI.officerSignup(data, 'officer-key');
+  assert.deepEqual(JSON.parse(officer.config.data), { id: '42', emailId: data.email, name: 'Test' });
+  assert.equal(officer.config.headers['X-Officer-Signup-Key'], 'officer-key');
+  const admin = await authAPI.adminSignup(data, 'admin-key');
+  assert.deepEqual(JSON.parse(admin.config.data), data);
+  assert.equal(admin.config.headers['X-Admin-Signup-Key'], 'admin-key');
+});
