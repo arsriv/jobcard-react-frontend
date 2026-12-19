@@ -7,6 +7,7 @@ function ForgotPassword() {
   const [role, setRole] = useState('USER');
   const [step, setStep] = useState(1); // 1: email, 2: otp, 3: reset
   const [otp, setOtp] = useState('');
+  const [resetToken, setResetToken] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
@@ -32,22 +33,31 @@ function ForgotPassword() {
   };
 
   const handleVerifyOtp = async (e) => {
-    e.preventDefault();
-    setError('');
-    setLoading(true);
+  e.preventDefault();
+  setError('');
+  setLoading(true);
 
-    try {
-      const response = await authAPI.verifyOtp(email, otp, role);
-      if (response.data.success) {
-        setSuccess('OTP verified');
-        setStep(3);
+  try {
+    const response = await authAPI.verifyOtp(email, otp, role);
+
+    if (response.data.success) {
+      const token = response.data.data?.resetToken;
+
+      if (!token) {
+        setError('Reset token not received. Please try again.');
+        return;
       }
-    } catch (err) {
-      setError(err.response?.data?.message || 'Invalid OTP');
-    } finally {
-      setLoading(false);
+
+      setResetToken(token);
+      setSuccess('OTP verified');
+      setStep(3);
     }
-  };
+  } catch (err) {
+    setError(err.response?.data?.message || 'Invalid OTP');
+  } finally {
+    setLoading(false);
+  }
+};
 
   const handleResetPassword = async (e) => {
     e.preventDefault();
@@ -67,9 +77,14 @@ function ForgotPassword() {
 
     try {
       const response = await authAPI.resetPassword(
-        { email, newPassword, confirmPassword },
-        role
-      );
+  {
+    email,
+    newPassword,
+    confirmPassword,
+    resetToken
+  },
+  role
+);
       if (response.data.success) {
         setSuccess('Password reset successful');
         setTimeout(() => {
