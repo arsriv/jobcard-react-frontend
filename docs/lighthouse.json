@@ -1,0 +1,80 @@
+[
+  {
+    "run": "after-home-desktop",
+    "device": "desktop",
+    "performance": 1,
+    "accessibility": 1,
+    "bestPractices": 1,
+    "seo": 1,
+    "LCP_ms": 488.95935,
+    "CLS": 0,
+    "TBT_ms": 0,
+    "version": "12.2.1",
+    "date": "2026-12-20T17:34:59.121Z"
+  },
+  {
+    "run": "after-home-mobile",
+    "device": "mobile",
+    "performance": 0.99,
+    "accessibility": 1,
+    "bestPractices": 1,
+    "seo": 1,
+    "LCP_ms": 2042.9982,
+    "CLS": 0,
+    "TBT_ms": 1,
+    "version": "12.2.1",
+    "date": "2026-12-20T17:34:52.324Z"
+  },
+  {
+    "run": "after-login-desktop",
+    "device": "desktop",
+    "performance": 1,
+    "accessibility": 1,
+    "bestPractices": 1,
+    "seo": 1,
+    "LCP_ms": 541.4185,
+    "CLS": 0,
+    "TBT_ms": 0,
+    "version": "12.2.1",
+    "date": "2026-12-20T17:35:11.668Z"
+  },
+  {
+    "run": "after-login-mobile",
+    "device": "mobile",
+    "performance": 0.98,
+    "accessibility": 1,
+    "bestPractices": 1,
+    "seo": 1,
+    "LCP_ms": 2297.66395,
+    "CLS": 0,
+    "TBT_ms": 0,
+    "version": "12.2.1",
+    "date": "2026-12-20T17:35:05.572Z"
+  },
+  {
+    "run": "before-login-desktop",
+    "device": "desktop",
+    "performance": 1,
+    "accessibility": 0.78,
+    "bestPractices": 0.96,
+    "seo": 0.82,
+    "LCP_ms": 325.4012,
+    "CLS": 0,
+    "TBT_ms": 0,
+    "version": "12.2.1",
+    "date": "2026-12-20T17:06:49.791Z"
+  },
+  {
+    "run": "before-login-mobile",
+    "device": "mobile",
+    "performance": 1,
+    "accessibility": 0.78,
+    "bestPractices": 0.96,
+    "seo": 0.82,
+    "LCP_ms": 1359.4968,
+    "CLS": 0,
+    "TBT_ms": 0,
+    "version": "12.2.1",
+    "date": "2026-12-20T17:06:43.72Z"
+  }
+]

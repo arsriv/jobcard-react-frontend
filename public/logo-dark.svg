@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 48" role="img" aria-label="DeskRelay"><svg width="48" height="48" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+<rect width="48" height="48" rx="13" fill="#87ABFF"/>
+<path d="M10 17V8h13a16 16 0 0 1 0 32H10v-9h6v3h7a10 10 0 1 0 0-20h-7v3Z" fill="#0A1734"/>
+<path d="M6 21.5h13V17l9 7-9 7v-4.5H6Z" fill="#0A1734"/></svg>
+<text x="60" y="36" font-family="Inter,Arial,sans-serif" font-size="36" font-weight="bold" letter-spacing="-1.4" fill="#edf3ff">DeskRelay</text></svg>

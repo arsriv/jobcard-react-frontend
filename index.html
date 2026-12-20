@@ -1,9 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Job Card Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2454d6" />
+    <title>DeskRelay | IT service requests and job cards</title>
+    <meta
+      name="description"
+      content="Manage IT support requests, assign job cards and track resolutions with DeskRelay. Explore a private live demo with no sign-up."
+    />
+    <link rel="canonical" href="https://jobcard-frontend.onrender.com/" />
+    <link
+      rel="preload"
+      href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:title" content="DeskRelay | IT service management" />
+    <meta
+      property="og:description"
+      content="Submit, assign and resolve IT service requests. Try the live demo."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jobcard-frontend.onrender.com/" />
+    <meta property="og:image" content="https://jobcard-frontend.onrender.com/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "applicationCategory": "BusinessApplication",
+        "name": "DeskRelay",
+        "url": "https://jobcard-frontend.onrender.com/",
+        "operatingSystem": "Web",
+        "author": { "@type": "Person", "name": "Arman Srivastava" }
+      }
+    </script>
+    <script>
+      ;(function () {
+        if (/^\/[^/].*\/$/.test(location.pathname)) {
+          history.replaceState(history.state, '', location.pathname.slice(0, -1) + location.search + location.hash)
+        }
+        let pref = 'system'
+        try {
+          pref = localStorage.getItem('theme') || pref
+        } catch {}
+        const dark =
+          pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+        if (!['/', '/login', '/signup'].includes(location.pathname)) {
+          const robots = document.createElement('meta')
+          robots.name = 'robots'
+          robots.content = 'noindex,nofollow'
+          document.head.appendChild(robots)
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,0 +1,129 @@
+.auth {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(360px, 44%) 1fr;
+  background: var(--paper);
+}
+.auth aside {
+  background: radial-gradient(circle at 52% 37%, #1e4290 0, transparent 44%), var(--navy);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(32px, 5vw, 80px);
+  gap: 52px;
+}
+.auth aside .logo {
+  color: white;
+}
+.auth aside h2 {
+  font-size: clamp(2.25rem, 3.64vw, 4rem);
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+}
+.auth aside p {
+  max-width: 420px;
+  font-size: 1.08rem;
+  color: #ccdbfa;
+  margin-top: 22px;
+}
+.auth aside .row {
+  color: #bfceeb;
+  font-size: 0.88rem;
+}
+.auth-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(170px, 26vh, 312px);
+  margin: 24px 0 60px;
+}
+.auth-art span {
+  position: absolute;
+  border: 1px solid #749dff70;
+  width: min(98%, 380px);
+  height: 78%;
+  border-radius: 50%;
+  transform: rotate(-28deg);
+}
+.auth-art span:before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #75ebff;
+  position: absolute;
+  left: 49%;
+  top: -5px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #71ebff;
+}
+.auth-art span:nth-child(2) {
+  transform: rotate(28deg);
+}
+.auth-art span:nth-child(3) {
+  transform: rotate(90deg);
+  width: 70%;
+}
+.auth-art img {
+  position: relative;
+  box-shadow:
+    0 0 0 12px #87c5ff16,
+    0 14px 50px #08183999;
+  border-radius: 26%;
+}
+.auth section {
+  display: flex;
+  flex-direction: column;
+  padding: 24px clamp(20px, 4vw, 72px);
+  min-width: 0;
+}
+.auth section > .between {
+  font-size: 0.9rem;
+}
+.auth-inner {
+  margin: auto;
+  padding: 38px 0;
+  width: min(100%, 425px);
+}
+.auth-inner > .logo {
+  display: none;
+  margin-bottom: 32px;
+}
+.auth-inner h1 {
+  margin-bottom: 10px;
+  outline: 0;
+}
+.auth-inner form {
+  margin: 25px 0 14px;
+}
+.auth-inner .alert {
+  margin-top: 12px;
+}
+.auth-inner .fields > a {
+  font-size: 0.9rem;
+  justify-self: end;
+}
+.auth-bottom {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.93rem;
+}
+.auth .btn {
+  min-height: 49px;
+}
+.auth-inner > small {
+  display: block;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+@media (max-width: 810px) {
+  .auth {
+    display: block;
+  }
+  .auth aside {
+    display: none;
+  }
+  .auth-inner > .logo {
+    display: flex;
+  }
+}

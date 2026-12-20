@@ -1,96 +1,77 @@
-import { createContext, useContext, useState, useEffect } from 'react';
-import { authAPI } from '../services/api';
-
-const AuthContext = createContext(null);
-
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { demo, routes } from '../config/brand'
+const AuthContext = createContext(null)
+function restore() {
+  try {
+    const p = JSON.parse(localStorage.getItem('user'))
+    if (p && routes[p.role] && localStorage.getItem('accessToken')) {
+      const { userId, name, email, role } = p
+      return { userId, name, email, role }
+    }
+  } catch {
+    /* Ignore corrupt or inaccessible saved sessions. */
+  }
+  return null
+}
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-
+  const [user, setUser] = useState(restore)
+  const isDemo = user?.email === demo.email
   useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    const token = localStorage.getItem('accessToken');
-
-    if (storedUser && token) {
-      setUser(JSON.parse(storedUser));
+    const sync = (e) => {
+      if (e.key === 'user' || !e.key) window.location.reload()
     }
-    setLoading(false);
-  }, []);
-
-  const login = async (email, password, loginType = 'user') => {
-    let response;
-    switch (loginType) {
-      case 'admin':
-        response = await authAPI.adminLogin({ email, password });
-        break;
-      case 'officer':
-        response = await authAPI.officerLogin({ email, password });
-        break;
-      default:
-        response = await authAPI.login({ email, password });
+    window.addEventListener('storage', sync)
+    return () => window.removeEventListener('storage', sync)
+  }, [])
+  const save = ({ data }) => {
+    if (!data.success) throw Error('Invalid response')
+    const { accessToken, refreshToken, userId, name, email, role } = data.data
+    const profile = { userId, name, email, role }
+    localStorage.setItem('accessToken', accessToken)
+    if (refreshToken) localStorage.setItem('refreshToken', refreshToken)
+    else localStorage.removeItem('refreshToken')
+    localStorage.setItem('user', JSON.stringify(profile))
+    setUser(profile)
+    return profile
+  }
+  const [authBusy, setAuthBusy] = useState(false)
+  const login = async (email, password, type = 'user') => {
+    if (authBusy) throw Error('Sign-in already in progress')
+    setAuthBusy(true)
+    try {
+      const { authAPI } = await import('../services/api')
+      return save(
+        await authAPI[type === 'user' ? 'login' : type + 'Login']({ email: email.trim(), password }),
+      )
+    } finally {
+      setAuthBusy(false)
     }
-
-    const { data } = response;
-    if (data.success) {
-      localStorage.setItem('accessToken', data.data.accessToken);
-      localStorage.setItem('refreshToken', data.data.refreshToken);
-      localStorage.setItem('user', JSON.stringify(data.data));
-      setUser(data.data);
-    }
-    return data;
-  };
-
-  const signup = async (signupData, signupType = 'user', key) => {
-    let response;
-    const creatingAccount = user?.role === 'ADMIN' && signupType !== 'user';
-    if (signupType === 'admin') {
-      response = await authAPI.adminSignup(signupData, key);
-    } else if (signupType === 'officer') {
-      response = await authAPI.officerSignup(signupData, key);
-    } else {
-      response = await authAPI.signup(signupData);
-    }
-
-    const { data } = response;
-    if (data.success && !creatingAccount) {
-      localStorage.setItem('accessToken', data.data.accessToken);
-      localStorage.setItem('refreshToken', data.data.refreshToken);
-      localStorage.setItem('user', JSON.stringify(data.data));
-      setUser(data.data);
-    }
-    return data;
-  };
-
-  const logout = () => {
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('refreshToken');
-    localStorage.removeItem('user');
-    setUser(null);
-  };
-
-  const value = {
-    user,
-    loading,
-    login,
-    signup,
-    logout,
-    isAuthenticated: !!user,
-    isAdmin: user?.role === 'ADMIN',
-    isOfficer: user?.role === 'OFFICER',
-    isUser: user?.role === 'USER'
-  };
-
+  }
+  const signup = async (data, type = 'user', key) => {
+    const { authAPI } = await import('../services/api')
+    const result = await authAPI[type === 'user' ? 'signup' : type + 'Signup'](
+      { ...data, email: data.email.trim() },
+      key,
+    )
+    if (user?.role === 'ADMIN' && type !== 'user') return user
+    return save(result)
+  }
+  const logout = useCallback(() => {
+    if (isDemo)
+      fetch((import.meta.env.VITE_API_URL || '/api') + '/demo/session', {
+        method: 'DELETE',
+        headers: { Authorization: 'Bearer ' + localStorage.getItem('accessToken') },
+        keepalive: true,
+      }).catch(() => {})
+    for (const k of ['accessToken', 'refreshToken', 'user']) localStorage.removeItem(k)
+    setUser(null)
+  }, [isDemo])
   return (
-    <AuthContext.Provider value={value}>
+    <AuthContext.Provider value={{ user, isDemo, authBusy, login, signup, logout }}>
       {children}
     </AuthContext.Provider>
-  );
+  )
 }
-
 export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
+  return useContext(AuthContext)
 }
